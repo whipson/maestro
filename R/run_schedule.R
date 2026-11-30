@@ -50,6 +50,13 @@
 #' This log file will be appended to until it exceeds the byte size defined in `log_file_max_bytes` argument after which
 #' the log file is deleted.
 #'
+#' By default, log lines look like `[pipe_name] [LEVEL] [time]: message`. To change the format, supply any layout
+#' function from the `logger` package to `log_layout`, e.g. `log_layout = logger::layout_json()` or a custom
+#' `logger::layout_glue_generator()`. Each pipeline logs in its own `logger` namespace, so `{namespace}` in a
+#' glue format resolves to the pipeline name. Maestro only checks that `log_layout` is a function. If the layout
+#' itself is invalid or throws an error, the error is not surfaced during the run and the affected
+#' log lines are silently missing, so test a custom layout before relying on it.
+#'
 #' @param schedule object of type MaestroSchedule created using `build_schedule()`
 #' @inheritParams get_pipeline_run_sequence
 #' @param orch_frequency of the orchestrator, a single string formatted like "1 day", "2 weeks", "hourly", etc.
@@ -62,6 +69,8 @@
 #' @param quiet silence metrics to the console (default = `FALSE`). Note this does not affect messages generated from pipelines when `log_to_console = TRUE`.
 #' @param log_to_console whether or not to include pipeline messages, warnings, errors to the console (default = `FALSE`) (see Logging & Console Output section)
 #' @param log_to_file either a boolean to indicate whether to create and append to a `maestro.log` or a character path to a specific log file. If `FALSE` or `NULL` it will not log to a file.
+#' @param log_layout a layout function from the `logger` package (e.g. `logger::layout_json()`) used to format log lines.
+#' Defaults to the maestro layout. Errors thrown by the layout are not surfaced. See Logging & Console Output section.
 #'
 #' @return MaestroSchedule object
 #' @importFrom R.utils countLines
@@ -98,7 +107,8 @@ run_schedule <- function(
     log_file_max_bytes = 1e6,
     quiet = FALSE,
     log_to_console = FALSE,
-    log_to_file = FALSE
+    log_to_file = FALSE,
+    log_layout = maestro_logger
 ) {
 
   if (!"MaestroSchedule" %in% class(schedule)) {
@@ -111,6 +121,15 @@ run_schedule <- function(
 
   if (!(lubridate::is.Date(check_datetime) | lubridate::is.POSIXct(check_datetime))) {
     cli::cli_abort("`check_datetime` must be a {.cls Date} or {.cls POSIXct} type.")
+  }
+
+  if (!rlang::is_function(log_layout)) {
+    cli::cli_abort(
+      c(
+        "{.arg log_layout} must be a function, not {.obj_type_friendly {log_layout}}.",
+        "i" = "Use a layout from the {.pkg logger} package, e.g. {.code logger::layout_json()}."
+      )
+    )
   }
 
   # Allow a session-level override of check_datetime via options()
@@ -197,7 +216,8 @@ run_schedule <- function(
     log_file = log_to_file,
     log_file_max_bytes = log_file_max_bytes,
     quiet = quiet,
-    log_to_console = log_to_console
+    log_to_console = log_to_console,
+    log_layout = log_layout
   )
 
   return(schedule)

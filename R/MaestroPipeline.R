@@ -177,6 +177,7 @@ MaestroPipeline <- R6::R6Class(
     #' @param .input input values from upstream pipelines
     #' @param depth number of inputting pipelines above the current
     #' @param log_to_console whether or not to output statements in the console (FALSE is to suppress and append to log)
+    #' @param log_layout a `logger` layout function used to format log lines (default is the maestro layout)
     #' @param run_id unique id for the run
     #' @param input_run_id unique id of the run that inputted into the current run (NA if there is no input)
     #' @param lineage character vector of upstream pipeline names ordered from first to latest (or empty if no upstream pipes)
@@ -193,6 +194,7 @@ MaestroPipeline <- R6::R6Class(
       .input = NULL,
       depth = 0,
       log_to_console = FALSE,
+      log_layout = maestro_logger,
       run_id = NA_character_,
       input_run_id = NA_character_,
       lineage = c(),
@@ -258,7 +260,7 @@ MaestroPipeline <- R6::R6Class(
         appender = logger_fun(log_file, max_bytes = log_file_max_bytes),
         namespace = pipe_name
       )
-      logger::log_layout(maestro_logger, namespace = pipe_name)
+      logger::log_layout(log_layout, namespace = pipe_name)
 
       # Create a context (environment) for running the pipeline
       if (is.null(private$sourced_context)) {
