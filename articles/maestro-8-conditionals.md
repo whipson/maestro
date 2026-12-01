@@ -42,20 +42,20 @@ status <- run_schedule(
 
 
                                                                                     
-    ── [2026-10-15 14:27:13]                                                        
+    ── [2026-12-01 13:27:31]                                                        
     Running pipelines ▶                                                             
-    ✔ random_execution (?) [13ms]                                                   
-    [random_execution] [INFO] [2026-10-15 14:27:13]: Maybe, maybe not               
-    ✔ random_execution [32ms]                                                       
+    ✔ random_execution (?) [18ms]                                                   
+    [random_execution] [INFO] [2026-12-01 13:27:32]: Maybe, maybe not               
+    ✔ random_execution [48ms]                                                       
                                                                                     
-    ── [2026-10-15 14:27:13]                                                        
-    Pipeline execution completed ■ | 0.058 sec elapsed                              
+    ── [2026-12-01 13:27:31]                                                        
+    Pipeline execution completed ■ | 0.087 sec elapsed                              
     ✔ 1 success | ! 0 warnings | ✖ 0 errors | ◼ 1 total                             
     ────────────────────────────────────────────────────────────────────────────────
                                                                                     
     ── Next scheduled pipelines ❯                                                   
     Pipe name | Next scheduled run                                                  
-    • random_execution | 2026-10-17                                                 
+    • random_execution | 2026-12-03                                                 
 
 ## DAG Conditionals
 
@@ -126,21 +126,21 @@ status <- run_schedule(
 
 
                                                                                     
-    ── [2026-10-15 14:27:13]                                                        
+    ── [2026-12-01 13:27:32]                                                        
     Running pipelines ▶                                                             
-    ✔ extract_flights [8ms]                                                         
-    ✔ |-transform_flights (?) [7ms]                                                 
-    ✔ |-transform_flights [15ms]                                                    
-    ✔   |-load_flights (?) [8ms]                                                    
+    ✔ extract_flights [11ms]                                                        
+    ✔ |-transform_flights (?) [13ms]                                                
+    ✔ |-transform_flights [23ms]                                                    
+    ✔   |-load_flights (?) [12ms]                                                   
                                                                                     
-    ── [2026-10-15 14:27:13]                                                        
-    Pipeline execution completed ■ | 0.09 sec elapsed                               
+    ── [2026-12-01 13:27:32]                                                        
+    Pipeline execution completed ■ | 0.141 sec elapsed                              
     ✔ 2 successes | ! 0 warnings | ✖ 0 errors | ◼ 2 total                           
     ────────────────────────────────────────────────────────────────────────────────
                                                                                     
     ── Next scheduled pipelines ❯                                                   
     Pipe name | Next scheduled run                                                  
-    • extract_flights | 2026-10-15 15:00:00                                         
+    • extract_flights | 2026-12-01 14:00:00                                         
 
 ## Resource Conditionals
 
@@ -185,17 +185,17 @@ status <- run_schedule(
 
 
                                                                                     
-    ── [2026-10-15 14:27:14]                                                        
+    ── [2026-12-01 13:27:32]                                                        
     Running pipelines ▶                                                             
-    ✔ process_payments (?) [7ms]                                                    
-    [process_payments] [INFO] [2026-10-15 14:27:14]: Payments processed             
-    ✔ process_payments [15ms]                                                       
+    ✔ process_payments (?) [10ms]                                                   
+    [process_payments] [INFO] [2026-12-01 13:27:32]: Payments processed             
+    ✔ process_payments [22ms]                                                       
                                                                                     
-    ── [2026-10-15 14:27:14]                                                        
-    Pipeline execution completed ■ | 0.029 sec elapsed                              
+    ── [2026-12-01 13:27:32]                                                        
+    Pipeline execution completed ■ | 0.044 sec elapsed                              
     ✔ 1 success | ! 0 warnings | ✖ 0 errors | ◼ 1 total                             
     ────────────────────────────────────────────────────────────────────────────────
                                                                                     
     ── Next scheduled pipelines ❯                                                   
     Pipe name | Next scheduled run                                                  
-    • process_payments | 2026-10-17                                                 
+    • process_payments | 2026-12-03                                                 

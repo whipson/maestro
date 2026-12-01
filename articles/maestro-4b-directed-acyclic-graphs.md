@@ -48,15 +48,15 @@ get_artifacts(schedule)
 
 
                                                                                     
-    ── [2026-10-15 14:27:10]                                                        
+    ── [2026-12-01 13:27:27]                                                        
     Running pipelines ▶                                                             
-    ✔ get_letters [17ms]                                                            
-    ✔ |-shout[1] [19ms]                                                             
-    ✔ |-shout[2] [16ms]                                                             
-    ✔ |-shout[3] [7ms]                                                              
+    ✔ get_letters [23ms]                                                            
+    ✔ |-shout[1] [30ms]                                                             
+    ✔ |-shout[2] [24ms]                                                             
+    ✔ |-shout[3] [10ms]                                                             
                                                                                     
-    ── [2026-10-15 14:27:10]                                                        
-    Pipeline execution completed ■ | 0.157 sec elapsed                              
+    ── [2026-12-01 13:27:27]                                                        
+    Pipeline execution completed ■ | 0.235 sec elapsed                              
     ✔ 4 successes | ! 0 warnings | ✖ 0 errors | ◼ 4 total                           
     ────────────────────────────────────────────────────────────────────────────────
                                                                                     
@@ -121,15 +121,15 @@ get_artifacts(schedule)
 
 
                                                                                     
-    ── [2026-10-15 14:27:10]                                                        
+    ── [2026-12-01 13:27:28]                                                        
     Running pipelines ▶                                                             
-    ✔ get_letters [7ms]                                                             
-    ✔ |-make_message[1] [7ms]                                                       
-    ✔ |-make_message[2] [7ms]                                                       
-    ✔ |-make_message[3] [7ms]                                                       
+    ✔ get_letters [10ms]                                                            
+    ✔ |-make_message[1] [10ms]                                                      
+    ✔ |-make_message[2] [10ms]                                                      
+    ✔ |-make_message[3] [10ms]                                                      
                                                                                     
-    ── [2026-10-15 14:27:10]                                                        
-    Pipeline execution completed ■ | 0.067 sec elapsed                              
+    ── [2026-12-01 13:27:28]                                                        
+    Pipeline execution completed ■ | 0.098 sec elapsed                              
     ✔ 4 successes | ! 0 warnings | ✖ 0 errors | ◼ 4 total                           
     ────────────────────────────────────────────────────────────────────────────────
                                                                                     
@@ -237,14 +237,14 @@ get_status(schedule)[, c("pipe_name", "invoked", "success", "input_run_id", "lin
 
 
                                                                                     
-    ── [2026-10-15 14:27:10]                                                        
+    ── [2026-12-01 13:27:28]                                                        
     Running pipelines ▶                                                             
-    ✔ letter_a [10ms]                                                               
-    ✔ letter_b [8ms]                                                                
-    ✔ |-+combine [9ms]                                                              
+    ✔ letter_a [13ms]                                                               
+    ✔ letter_b [10ms]                                                               
+    ✔ |-+combine [13ms]                                                             
                                                                                     
-    ── [2026-10-15 14:27:10]                                                        
-    Pipeline execution completed ■ | 0.064 sec elapsed                              
+    ── [2026-12-01 13:27:28]                                                        
+    Pipeline execution completed ■ | 0.087 sec elapsed                              
     ✔ 3 successes | ! 0 warnings | ✖ 0 errors | ◼ 3 total                           
     ────────────────────────────────────────────────────────────────────────────────
                                                                                     
@@ -306,16 +306,16 @@ get_artifacts(schedule)$add
 
 
                                                                                     
-    ── [2026-10-15 14:27:11]                                                        
+    ── [2026-12-01 13:27:28]                                                        
     Running pipelines ▶                                                             
-    ✔ numbers [7ms]                                                                 
-    ✔ |-multiply[1] [24ms]                                                          
-    ✔ |-multiply[2] [7ms]                                                           
-    ✔ |-multiply[3] [7ms]                                                           
-    ✔   |-+add [7ms]                                                                
+    ✔ numbers [10ms]                                                                
+    ✔ |-multiply[1] [30ms]                                                          
+    ✔ |-multiply[2] [10ms]                                                          
+    ✔ |-multiply[3] [10ms]                                                          
+    ✔   |-+add [11ms]                                                               
                                                                                     
-    ── [2026-10-15 14:27:11]                                                        
-    Pipeline execution completed ■ | 0.1 sec elapsed                                
+    ── [2026-12-01 13:27:28]                                                        
+    Pipeline execution completed ■ | 0.143 sec elapsed                              
     ✔ 5 successes | ! 0 warnings | ✖ 0 errors | ◼ 5 total                           
     ────────────────────────────────────────────────────────────────────────────────
                                                                                     

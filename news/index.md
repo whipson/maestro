@@ -1,5 +1,18 @@
 # Changelog
 
+## maestro (development version)
+
+#### New features
+
+- [`run_schedule()`](https://whipson.github.io/maestro/reference/run_schedule.md)
+  gains a `log_layout` argument that accepts any layout function from
+  the `logger` package
+  (e.g. [`logger::layout_json()`](https://daroczig.github.io/logger/reference/layout_json.html))
+  to override the default maestro log format. Pipelines still log under
+  their own namespace, so `{namespace}` in a glue layout resolves to the
+  pipeline name. See the Logging & Console Output section of
+  [`?run_schedule`](https://whipson.github.io/maestro/reference/run_schedule.md).
+
 ## maestro 1.4.0
 
 CRAN release: 2026-10-14

@@ -17,7 +17,8 @@ run_schedule(
   log_file_max_bytes = 1e+06,
   quiet = FALSE,
   log_to_console = FALSE,
-  log_to_file = FALSE
+  log_to_file = FALSE,
+  log_layout = maestro_logger
 )
 ```
 
@@ -79,6 +80,14 @@ run_schedule(
   either a boolean to indicate whether to create and append to a
   `maestro.log` or a character path to a specific log file. If `FALSE`
   or `NULL` it will not log to a file.
+
+- log_layout:
+
+  a layout function from the `logger` package (e.g.
+  [`logger::layout_json()`](https://daroczig.github.io/logger/reference/layout_json.html))
+  used to format log lines. Defaults to the maestro layout. Errors
+  thrown by the layout are not surfaced. See Logging & Console Output
+  section.
 
 ## Value
 
@@ -147,6 +156,18 @@ orchestrator is run. Use `log_to_file = TRUE` or
 file in the project directory. This log file will be appended to until
 it exceeds the byte size defined in `log_file_max_bytes` argument after
 which the log file is deleted.
+
+By default, log lines look like `[pipe_name] [LEVEL] [time]: message`.
+To change the format, supply any layout function from the `logger`
+package to `log_layout`, e.g. `log_layout = logger::layout_json()` or a
+custom
+[`logger::layout_glue_generator()`](https://daroczig.github.io/logger/reference/layout_glue_generator.html).
+Each pipeline logs in its own `logger` namespace, so `{namespace}` in a
+glue format resolves to the pipeline name. Maestro only checks that
+`log_layout` is a function. If the layout itself is invalid or throws an
+error, the error is not surfaced during the run and the affected log
+lines are silently missing, so test a custom layout before relying on
+it.
 
 ## Examples
 

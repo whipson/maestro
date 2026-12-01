@@ -70,14 +70,14 @@ status <- run_schedule(
 ```
 
 
-    ── [2026-10-15 14:27:20]
+    ── [2026-12-01 13:27:40]
     Running pipelines ▶
-    ✔ hello [21ms]
-    ✔ uhh [31ms]
-    ✖ oh_no [51ms]
+    ✔ hello [29ms]
+    ✔ uhh [49ms]
+    ✖ oh_no [74ms]
 
-    ── [2026-10-15 14:27:20]
-    Pipeline execution completed ■ | 0.159 sec elapsed
+    ── [2026-12-01 13:27:40]
+    Pipeline execution completed ■ | 0.237 sec elapsed
     ✔ 2 successes | ! 1 warning | ✖ 1 error | ◼ 3 total
     ✖ Use `last_run_errors()` to show pipeline errors.
     ! Use `last_run_warnings()` to show pipeline warnings.
@@ -92,9 +92,9 @@ log (INFO, WARN, or ERROR), the timestamp, and the message itself.
 readLines("maestro.log")
 ```
 
-    [1] "[hello] [INFO] [2026-10-15 14:27:20]: hello"
-    [2] "[uhh] [WARN] [2026-10-15 14:27:20]: this could be a problem"
-    [3] "[oh_no] [ERROR] [2026-10-15 14:27:20]: this is bad"
+    [1] "[hello] [INFO] [2026-12-01 13:27:40]: hello"
+    [2] "[uhh] [WARN] [2026-12-01 13:27:40]: this could be a problem"
+    [3] "[oh_no] [ERROR] [2026-12-01 13:27:40]: this is bad"
 
 ## Log to Console
 
@@ -114,17 +114,17 @@ status <- run_schedule(
 ```
 
 
-    ── [2026-10-15 14:27:20]
+    ── [2026-12-01 13:27:41]
     Running pipelines ▶
-    [hello] [INFO] [2026-10-15 14:27:20]: hello
-    ✔ hello [9ms]
-    [uhh] [WARN] [2026-10-15 14:27:20]: this could be a problem
-    ✔ uhh [11ms]
-    [oh_no] [ERROR] [2026-10-15 14:27:20]: this is bad
-    ✖ oh_no [11ms]
+    [hello] [INFO] [2026-12-01 13:27:41]: hello
+    ✔ hello [11ms]
+    [uhh] [WARN] [2026-12-01 13:27:41]: this could be a problem
+    ✔ uhh [14ms]
+    [oh_no] [ERROR] [2026-12-01 13:27:41]: this is bad
+    ✖ oh_no [15ms]
 
-    ── [2026-10-15 14:27:20]
-    Pipeline execution completed ■ | 0.053 sec elapsed
+    ── [2026-12-01 13:27:41]
+    Pipeline execution completed ■ | 0.07 sec elapsed
     ✔ 2 successes | ! 1 warning | ✖ 1 error | ◼ 3 total
     ✖ Use `last_run_errors()` to show pipeline errors.
     ! Use `last_run_warnings()` to show pipeline warnings.
@@ -179,15 +179,15 @@ status <- run_schedule(
 ```
 
 
-    ── [2026-10-15 14:27:20]
+    ── [2026-12-01 13:27:41]
     Running pipelines ▶
-    ✔ hello [9ms]
-    ✔ uhh [7ms]
-    [oh_no] [ERROR] [2026-10-15 14:27:20]: this is bad
-    ✖ oh_no [9ms]
+    ✔ hello [12ms]
+    ✔ uhh [10ms]
+    [oh_no] [ERROR] [2026-12-01 13:27:41]: this is bad
+    ✖ oh_no [12ms]
 
-    ── [2026-10-15 14:27:20]
-    Pipeline execution completed ■ | 0.046 sec elapsed
+    ── [2026-12-01 13:27:41]
+    Pipeline execution completed ■ | 0.065 sec elapsed
     ✔ 2 successes | ! 1 warning | ✖ 1 error | ◼ 3 total
     ✖ Use `last_run_errors()` to show pipeline errors.
     ! Use `last_run_warnings()` to show pipeline warnings.
@@ -236,17 +236,17 @@ status <- run_schedule(
 ```
 
 
-    ── [2026-10-15 14:27:20]
+    ── [2026-12-01 13:27:41]
     Running pipelines ▶
-    [hello] [INFO] [2026-10-15 14:27:20]: hi
-    ✔ hello [9ms]
-    [uhh] [WARN] [2026-10-15 14:27:20]: this could be a problem
-    ✔ uhh [13ms]
-    [oh_no] [ERROR] [2026-10-15 14:27:20]: this is bad
-    ✔ oh_no [10ms]
+    [hello] [INFO] [2026-12-01 13:27:41]: hi
+    ✔ hello [11ms]
+    [uhh] [WARN] [2026-12-01 13:27:41]: this could be a problem
+    ✔ uhh [17ms]
+    [oh_no] [ERROR] [2026-12-01 13:27:41]: this is bad
+    ✔ oh_no [14ms]
 
-    ── [2026-10-15 14:27:20]
-    Pipeline execution completed ■ | 0.056 sec elapsed
+    ── [2026-12-01 13:27:41]
+    Pipeline execution completed ■ | 0.075 sec elapsed
     ✔ 3 successes | ! 0 warnings | ✖ 0 errors | ◼ 3 total
     ────────────────────────────────────────────────────────────────────────────────
 
@@ -254,3 +254,39 @@ Note that logger just creates messages and does not actually trigger
 conditions. This impacts how the statuses of pipelines appear. It is
 important to match the namespace with the name of your pipeline (i.e.,
 the function name) for the logs to appear in a log file.
+
+## Custom Log Layout
+
+The default format of maestro’s logs is
+`[pipeline] [LEVEL] [time]: message`. To change it, pass a layout
+function from the [logger](https://daroczig.github.io/logger/) package
+to the `log_layout` argument of
+[`run_schedule()`](https://whipson.github.io/maestro/reference/run_schedule.md).
+For example, to log as JSON:
+
+``` r
+
+run_schedule(
+  schedule,
+  run_all = TRUE,
+  log_to_console = TRUE,
+  log_layout = logger::layout_json()
+)
+```
+
+Each pipeline logs under its own namespace, so a custom
+[`logger::layout_glue_generator()`](https://daroczig.github.io/logger/reference/layout_glue_generator.html)
+can reference `{namespace}` to include the pipeline name in each log
+line.
+
+``` r
+
+run_schedule(
+  schedule,
+  run_all = TRUE,
+  log_to_console = TRUE,
+  log_layout = logger::layout_glue_generator(
+    format = "{namespace} | {level} | {msg}"
+  )
+)
+```

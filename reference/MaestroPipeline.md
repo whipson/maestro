@@ -222,6 +222,7 @@ Runs the pipeline
       .input = NULL,
       depth = 0,
       log_to_console = FALSE,
+      log_layout = maestro_logger,
       run_id = NA_character_,
       input_run_id = NA_character_,
       lineage = c(),
@@ -260,6 +261,11 @@ Runs the pipeline
 
   whether or not to output statements in the console (FALSE is to
   suppress and append to log)
+
+- `log_layout`:
+
+  a `logger` layout function used to format log lines (default is the
+  maestro layout)
 
 - `run_id`:
 
