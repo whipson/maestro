@@ -139,6 +139,7 @@ A pipeline is defined as a single R script with a schedule or input
   .input = NULL,
   depth = 0,
   log_to_console = FALSE,
+  log_layout = maestro_logger,
   run_id = NA_character_,
   input_run_id = NA_character_,
   lineage = c(),
@@ -158,6 +159,7 @@ A pipeline is defined as a single R script with a schedule or input
       \item{\code{.input}}{input values from upstream pipelines}
       \item{\code{depth}}{number of inputting pipelines above the current}
       \item{\code{log_to_console}}{whether or not to output statements in the console (FALSE is to suppress and append to log)}
+      \item{\code{log_layout}}{a \code{logger} layout function used to format log lines (default is the maestro layout)}
       \item{\code{run_id}}{unique id for the run}
       \item{\code{input_run_id}}{unique id of the run that inputted into the current run (NA if there is no input)}
       \item{\code{lineage}}{character vector of upstream pipeline names ordered from first to latest (or empty if no upstream pipes)}

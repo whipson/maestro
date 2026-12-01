@@ -440,6 +440,35 @@ test_that("run_schedule handles errors in a pipeline", {
 }) |>
   suppressMessages()
 
+test_that("log_layout overrides the log layout and keeps the namespace", {
+
+  schedule <- build_schedule(test_path("test_pipelines_run_some_errors"))
+
+  withr::with_tempfile("log", {
+    suppressMessages(
+      run_schedule(
+        schedule,
+        run_all = TRUE,
+        log_to_file = log,
+        log_layout = logger::layout_glue_generator(format = "CUSTOM {namespace}|{level}|{msg}")
+      )
+    )
+    lines <- readLines(log)
+    expect_gt(length(lines), 0)
+    expect_true(all(grepl("^CUSTOM \\w+\\|", lines)))
+  })
+})
+
+test_that("run_schedule errors when log_layout is not a function", {
+
+  schedule <- build_schedule(test_path("test_pipelines_run_some_errors"), quiet = TRUE)
+
+  expect_error(
+    run_schedule(schedule, run_all = TRUE, log_layout = "not a function", quiet = TRUE),
+    "log_layout"
+  )
+})
+
 test_that("run_schedule creates maestro.log if log_to_file is TRUE", {
 
   withr::with_tempdir({

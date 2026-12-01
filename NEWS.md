@@ -1,3 +1,9 @@
+# maestro (development version)
+
+### New features
+
+- `run_schedule()` gains a `log_layout` argument that accepts any layout function from the `logger` package (e.g. `logger::layout_json()`) to override the default maestro log format. Pipelines still log under their own namespace, so `{namespace}` in a glue layout resolves to the pipeline name. See the Logging & Console Output section of `?run_schedule`.
+
 # maestro 1.4.0
 
 ### New features
