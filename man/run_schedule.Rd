@@ -15,7 +15,8 @@ run_schedule(
   log_file_max_bytes = 1e+06,
   quiet = FALSE,
   log_to_console = FALSE,
-  log_to_file = FALSE
+  log_to_file = FALSE,
+  log_layout = maestro_logger
 )
 }
 \arguments{
@@ -41,6 +42,9 @@ Does not apply to pipes with a \code{maestroSkip} tag. Conditional pipelines usi
 \item{log_to_console}{whether or not to include pipeline messages, warnings, errors to the console (default = \code{FALSE}) (see Logging & Console Output section)}
 
 \item{log_to_file}{either a boolean to indicate whether to create and append to a \code{maestro.log} or a character path to a specific log file. If \code{FALSE} or \code{NULL} it will not log to a file.}
+
+\item{log_layout}{a layout function from the \code{logger} package (e.g. \code{logger::layout_json()}) used to format log lines.
+Defaults to the maestro layout. Errors thrown by the layout are not surfaced. See Logging & Console Output section.}
 }
 \value{
 MaestroSchedule object
@@ -97,6 +101,13 @@ Maestro can generate a log file that is appended to each time the orchestrator i
 maestro will create/append to a file in the project directory.
 This log file will be appended to until it exceeds the byte size defined in \code{log_file_max_bytes} argument after which
 the log file is deleted.
+
+By default, log lines look like \verb{[pipe_name] [LEVEL] [time]: message}. To change the format, supply any layout
+function from the \code{logger} package to \code{log_layout}, e.g. \code{log_layout = logger::layout_json()} or a custom
+\code{logger::layout_glue_generator()}. Each pipeline logs in its own \code{logger} namespace, so \code{{namespace}} in a
+glue format resolves to the pipeline name. Maestro only checks that \code{log_layout} is a function. If the layout
+itself is invalid or throws an error, the error is not surfaced during the run and the affected
+log lines are silently missing, so test a custom layout before relying on it.
 }
 }
 \examples{

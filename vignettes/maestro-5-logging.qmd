@@ -257,6 +257,34 @@ status <- run_schedule(
 
 Note that logger just creates messages and does not actually trigger conditions. This impacts how the statuses of pipelines appear. It is important to match the namespace with the name of your pipeline (i.e., the function name) for the logs to appear in a log file.
 
+## Custom Log Layout
+
+The default format of maestro's logs is `[pipeline] [LEVEL] [time]: message`. To change it, pass a layout function from the [logger](https://daroczig.github.io/logger/) package to the `log_layout` argument of `run_schedule()`. For example, to log as JSON:
+
+```{r}
+#| eval: false
+run_schedule(
+  schedule,
+  run_all = TRUE,
+  log_to_console = TRUE,
+  log_layout = logger::layout_json()
+)
+```
+
+Each pipeline logs under its own namespace, so a custom `logger::layout_glue_generator()` can reference `{namespace}` to include the pipeline name in each log line.
+
+```{r}
+#| eval: false
+run_schedule(
+  schedule,
+  run_all = TRUE,
+  log_to_console = TRUE,
+  log_layout = logger::layout_glue_generator(
+    format = "{namespace} | {level} | {msg}"
+  )
+)
+```
+
 ```{r cleanup}
 #| echo: false
 #| output: false
