@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">maestro</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.4.1.9000</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -58,6 +58,11 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="maestro-development-version">maestro (development version)<a class="anchor" aria-label="anchor" href="#maestro-development-version"></a></h2>
+<div class="section level4">
+<h4 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h4>
+<ul><li>
+<code><a href="../reference/get_status.html">get_status()</a></code> (and <code>schedule$get_status()</code>) now reports <code>pipeline_started</code>, <code>pipeline_ended</code>, and <code>next_run</code> in a single, consistent timezone: the timezone of the <code>check_datetime</code> passed to <code><a href="../reference/run_schedule.html">run_schedule()</a></code> (UTC by default). Previously, <code>pipeline_started</code> and <code>pipeline_ended</code> were stamped in the system timezone while <code>next_run</code> was reported in the pipeline’s <code>@maestroTz</code> timezone, so the columns could appear mismatched (and, when written to a database that drops timezone attributes, <code>next_run</code> could be stored hours off). The underlying instants are unchanged; only their timezone attribute differs. Code that relied on <code>next_run</code> being expressed in <code>@maestroTz</code>, or on start/end times being in the system timezone, should convert with <code><a href="https://lubridate.tidyverse.org/reference/with_tz.html" class="external-link">lubridate::with_tz()</a></code>. A <code>Date</code> or timezone-less <code>check_datetime</code> is reported in UTC.</li>
+</ul></div>
 <div class="section level4">
 <h4 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h4>
 <ul><li>

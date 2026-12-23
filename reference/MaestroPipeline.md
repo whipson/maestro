@@ -19,6 +19,8 @@ single R script with a schedule or input
 
 - [`MaestroPipeline$get_schedule()`](#method-MaestroPipeline-get_schedule)
 
+- [`MaestroPipeline$set_report_tz()`](#method-MaestroPipeline-set_report_tz)
+
 - [`MaestroPipeline$check_timeliness()`](#method-MaestroPipeline-check_timeliness)
 
 - [`MaestroPipeline$get_status()`](#method-MaestroPipeline-get_status)
@@ -338,6 +340,26 @@ Get the schedule as a data.frame
 #### Returns
 
 data.frame
+
+------------------------------------------------------------------------
+
+### `MaestroPipeline$set_report_tz()`
+
+Set the timezone in which run start/end times and next run are reported
+
+#### Usage
+
+    MaestroPipeline$set_report_tz(tz)
+
+#### Arguments
+
+- `tz`:
+
+  timezone string
+
+#### Returns
+
+invisible
 
 ------------------------------------------------------------------------
 

@@ -2,6 +2,24 @@
 
 ## maestro (development version)
 
+#### Breaking changes
+
+- [`get_status()`](https://whipson.github.io/maestro/reference/get_status.md)
+  (and `schedule$get_status()`) now reports `pipeline_started`,
+  `pipeline_ended`, and `next_run` in a single, consistent timezone: the
+  timezone of the `check_datetime` passed to
+  [`run_schedule()`](https://whipson.github.io/maestro/reference/run_schedule.md)
+  (UTC by default). Previously, `pipeline_started` and `pipeline_ended`
+  were stamped in the system timezone while `next_run` was reported in
+  the pipeline’s `@maestroTz` timezone, so the columns could appear
+  mismatched (and, when written to a database that drops timezone
+  attributes, `next_run` could be stored hours off). The underlying
+  instants are unchanged; only their timezone attribute differs. Code
+  that relied on `next_run` being expressed in `@maestroTz`, or on
+  start/end times being in the system timezone, should convert with
+  [`lubridate::with_tz()`](https://lubridate.tidyverse.org/reference/with_tz.html).
+  A `Date` or timezone-less `check_datetime` is reported in UTC.
+
 #### New features
 
 - [`run_schedule()`](https://whipson.github.io/maestro/reference/run_schedule.md)

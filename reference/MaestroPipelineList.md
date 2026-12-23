@@ -35,6 +35,8 @@ when there are multiple maestro pipelines in a single script
 
 - [`MaestroPipelineList$get_schedule()`](#method-MaestroPipelineList-get_schedule)
 
+- [`MaestroPipelineList$set_report_tz()`](#method-MaestroPipelineList-set_report_tz)
+
 - [`MaestroPipelineList$get_timely_pipelines()`](#method-MaestroPipelineList-get_timely_pipelines)
 
 - [`MaestroPipelineList$get_primary_pipes()`](#method-MaestroPipelineList-get_primary_pipes)
@@ -232,6 +234,26 @@ Get the schedule as a data.frame
 #### Returns
 
 data.frame
+
+------------------------------------------------------------------------
+
+### `MaestroPipelineList$set_report_tz()`
+
+Set the reporting timezone on all pipelines
+
+#### Usage
+
+    MaestroPipelineList$set_report_tz(tz)
+
+#### Arguments
+
+- `tz`:
+
+  timezone string
+
+#### Returns
+
+invisible
 
 ------------------------------------------------------------------------
 

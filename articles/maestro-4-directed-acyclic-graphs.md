@@ -62,14 +62,14 @@ get_artifacts(schedule)
 
 
                                                                                     
-    ── [2026-12-01 13:27:23]                                                        
+    ── [2026-12-23 15:17:54]                                                        
     Running pipelines ▶                                                             
-    ✔ start [23ms]                                                                  
-    ✔ |-high_road [29ms]                                                            
-    ✔ |-low_road [10ms]                                                             
+    ✔ start [18ms]                                                                  
+    ✔ |-high_road [22ms]                                                            
+    ✔ |-low_road [8ms]                                                              
                                                                                     
-    ── [2026-12-01 13:27:23]                                                        
-    Pipeline execution completed ■ | 0.155 sec elapsed                              
+    ── [2026-12-23 15:17:54]                                                        
+    Pipeline execution completed ■ | 0.122 sec elapsed                              
     ✔ 3 successes | ! 0 warnings | ✖ 0 errors | ◼ 3 total                           
     ────────────────────────────────────────────────────────────────────────────────
     $start                                                                          
@@ -148,14 +148,14 @@ status <- run_schedule(
 
 
                                                                                     
-    ── [2026-12-01 13:27:24]                                                        
+    ── [2026-12-23 15:17:54]                                                        
     Running pipelines ▶                                                             
-    ✔ extract [11ms]                                                                
-    ✔ |-transform [15ms]                                                            
-    ✔   |-load [11ms]                                                               
+    ✔ extract [8ms]                                                                 
+    ✔ |-transform [9ms]                                                             
+    ✔   |-load [9ms]                                                                
                                                                                     
-    ── [2026-12-01 13:27:24]                                                        
-    Pipeline execution completed ■ | 0.072 sec elapsed                              
+    ── [2026-12-23 15:17:54]                                                        
+    Pipeline execution completed ■ | 0.055 sec elapsed                              
     ✔ 3 successes | ! 0 warnings | ✖ 0 errors | ◼ 3 total                           
     ────────────────────────────────────────────────────────────────────────────────
 
