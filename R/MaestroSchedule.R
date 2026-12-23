@@ -89,6 +89,7 @@ MaestroSchedule <- R6::R6Class(
         withCallingHandlers({
 
         pipes_to_run <- self$PipelineList
+        pipes_to_run$set_report_tz(lubridate::tz(check_datetime))
 
         if (private$sch_status != "Not Run") {
           self$PipelineList$reset_pipelines()

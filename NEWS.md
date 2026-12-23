@@ -1,5 +1,9 @@
 # maestro (development version)
 
+### Breaking changes
+
+- `get_status()` (and `schedule$get_status()`) now reports `pipeline_started`, `pipeline_ended`, and `next_run` in a single, consistent timezone: the timezone of the `check_datetime` passed to `run_schedule()` (UTC by default). Previously, `pipeline_started` and `pipeline_ended` were stamped in the system timezone while `next_run` was reported in the pipeline's `@maestroTz` timezone, so the columns could appear mismatched (and, when written to a database that drops timezone attributes, `next_run` could be stored hours off). The underlying instants are unchanged; only their timezone attribute differs. Code that relied on `next_run` being expressed in `@maestroTz`, or on start/end times being in the system timezone, should convert with `lubridate::with_tz()`. A `Date` or timezone-less `check_datetime` is reported in UTC.
+
 ### New features
 
 - `run_schedule()` gains a `log_layout` argument that accepts any layout function from the `logger` package (e.g. `logger::layout_json()`) to override the default maestro log format. Pipelines still log under their own namespace, so `{namespace}` in a glue layout resolves to the pipeline name. See the Logging & Console Output section of `?run_schedule`.

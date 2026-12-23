@@ -331,7 +331,7 @@ MaestroPipeline <- R6::R6Class(
 
       private$status <- "Success"
 
-      run_time_start <- lubridate::now()
+      run_time_start <- private$now_report()
       private$run_time_start <- run_time_start
 
       if (!quiet) {
@@ -394,7 +394,7 @@ MaestroPipeline <- R6::R6Class(
 
       private$returns <- results
 
-      run_time_end <- lubridate::now()
+      run_time_end <- private$now_report()
 
       private$run_time_artifacts[[run_id]] <- results
       private$insert_run_time_attributes(
@@ -445,6 +445,15 @@ MaestroPipeline <- R6::R6Class(
     },
 
     #' @description
+    #' Set the timezone in which run start/end times and next run are reported
+    #' @param tz timezone string
+    #' @return invisible
+    set_report_tz = function(tz) {
+      private$report_tz <- tz
+      invisible()
+    },
+
+    #' @description
     #' Check whether a pipeline is scheduled to run based on orchestrator frequency and current time
     #' @param orch_unit unit of the orchestrator (e.g., day)
     #' @param orch_n number of units of the frequency
@@ -457,6 +466,9 @@ MaestroPipeline <- R6::R6Class(
       check_datetime = lubridate::now(),
       ...
     ) {
+      # Report all timestamps in the timezone of the orchestrator's check_datetime
+      private$report_tz <- lubridate::tz(check_datetime)
+
       if (private$skip) {
         return(FALSE)
       }
@@ -519,7 +531,7 @@ MaestroPipeline <- R6::R6Class(
           prev <- prev_eps
         } else {
           # Pipeline truly hasn't started yet
-          private$next_run <- start_time
+          private$next_run <- lubridate::with_tz(start_time, private$report_tz)
           return(FALSE)
         }
       }
@@ -565,7 +577,10 @@ MaestroPipeline <- R6::R6Class(
       )
 
       private$next_run <- if (length(next_seq) > 0) {
-        timechange::time_round(next_seq[[1]], unit = orch_string)
+        lubridate::with_tz(
+          timechange::time_round(next_seq[[1]], unit = orch_string),
+          private$report_tz
+        )
       } else {
         NULL
       }
@@ -580,7 +595,13 @@ MaestroPipeline <- R6::R6Class(
       dplyr::tibble(
         pipe_name = private$pipe_name,
         script_path = private$script_path,
-        private$run_time_attributes,
+        dplyr::mutate(
+          private$run_time_attributes,
+          dplyr::across(
+            dplyr::any_of(c("pipeline_started", "pipeline_ended")),
+            ~lubridate::with_tz(.x, private$report_tz)
+          )
+        ),
         next_run = private$next_run
       )
     },
@@ -966,6 +987,12 @@ MaestroPipeline <- R6::R6Class(
     run_time_start = lubridate::NA_POSIXct_,
     returns = NULL,
     next_run = NULL,
+    report_tz = "UTC",
+
+    # Current time in the reporting timezone (that of the orchestrator's check_datetime)
+    now_report = function() {
+      lubridate::with_tz(lubridate::now(), private$report_tz)
+    },
     errors = NULL,
     warnings = NULL,
     messages = NULL,
@@ -1063,7 +1090,7 @@ MaestroPipeline <- R6::R6Class(
           private$escape_for_glue(conditionMessage(e)),
           namespace = private$pipe_name
         )
-        run_time_end <- lubridate::now()
+        run_time_end <- private$now_report()
         private$insert_run_time_attributes(
           internal_run_id,
           list(
@@ -1127,7 +1154,7 @@ MaestroPipeline <- R6::R6Class(
           private$escape_for_glue(e$message),
           namespace = private$pipe_name
         )
-        run_time_end <- lubridate::now()
+        run_time_end <- private$now_report()
         private$insert_run_time_attributes(
           internal_run_id,
           list(
@@ -1150,7 +1177,7 @@ MaestroPipeline <- R6::R6Class(
           ),
           namespace = private$pipe_name
         )
-        run_time_end <- lubridate::now()
+        run_time_end <- private$now_report()
         private$insert_run_time_attributes(
           internal_run_id,
           list(

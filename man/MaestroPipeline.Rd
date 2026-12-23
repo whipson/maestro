@@ -18,6 +18,7 @@ A pipeline is defined as a single R script with a schedule or input
     \item \href{#method-MaestroPipeline-get_pipe_name}{\code{MaestroPipeline$get_pipe_name()}}
     \item \href{#method-MaestroPipeline-get_frequency_nunits}{\code{MaestroPipeline$get_frequency_nunits()}}
     \item \href{#method-MaestroPipeline-get_schedule}{\code{MaestroPipeline$get_schedule()}}
+    \item \href{#method-MaestroPipeline-set_report_tz}{\code{MaestroPipeline$set_report_tz()}}
     \item \href{#method-MaestroPipeline-check_timeliness}{\code{MaestroPipeline$check_timeliness()}}
     \item \href{#method-MaestroPipeline-get_status}{\code{MaestroPipeline$get_status()}}
     \item \href{#method-MaestroPipeline-get_status_chr}{\code{MaestroPipeline$get_status_chr()}}
@@ -216,6 +217,28 @@ A pipeline is defined as a single R script with a schedule or input
   }
   \subsection{Returns}{
     data.frame
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-MaestroPipeline-set_report_tz"></a>}}
+\if{latex}{\out{\hypertarget{method-MaestroPipeline-set_report_tz}{}}}
+\subsection{\code{MaestroPipeline$set_report_tz()}}{
+  Set the timezone in which run start/end times and next run are reported
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{MaestroPipeline$set_report_tz(tz)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{tz}}{timezone string}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    invisible
   }
 }
 

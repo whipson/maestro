@@ -117,6 +117,15 @@ MaestroPipelineList <- R6::R6Class(
     },
 
     #' @description
+    #' Set the reporting timezone on all pipelines
+    #' @param tz timezone string
+    #' @return invisible
+    set_report_tz = function(tz) {
+      purrr::walk(self$MaestroPipelines, ~.x$set_report_tz(tz))
+      invisible()
+    },
+
+    #' @description
     #' Get a new MaestroPipelineList containing only those pipelines scheduled to run
     #' @param ... arguments passed to self$check_timeliness
     #' @return MaestroPipelineList
