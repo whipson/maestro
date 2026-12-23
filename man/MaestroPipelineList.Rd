@@ -32,6 +32,7 @@ single script
     \item \href{#method-MaestroPipelineList-get_pipes_by_name}{\code{MaestroPipelineList$get_pipes_by_name()}}
     \item \href{#method-MaestroPipelineList-get_priorities}{\code{MaestroPipelineList$get_priorities()}}
     \item \href{#method-MaestroPipelineList-get_schedule}{\code{MaestroPipelineList$get_schedule()}}
+    \item \href{#method-MaestroPipelineList-set_report_tz}{\code{MaestroPipelineList$set_report_tz()}}
     \item \href{#method-MaestroPipelineList-get_timely_pipelines}{\code{MaestroPipelineList$get_timely_pipelines()}}
     \item \href{#method-MaestroPipelineList-get_primary_pipes}{\code{MaestroPipelineList$get_primary_pipes()}}
     \item \href{#method-MaestroPipelineList-check_timeliness}{\code{MaestroPipelineList$check_timeliness()}}
@@ -221,6 +222,28 @@ single script
   }
   \subsection{Returns}{
     data.frame
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-MaestroPipelineList-set_report_tz"></a>}}
+\if{latex}{\out{\hypertarget{method-MaestroPipelineList-set_report_tz}{}}}
+\subsection{\code{MaestroPipelineList$set_report_tz()}}{
+  Set the reporting timezone on all pipelines
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{MaestroPipelineList$set_report_tz(tz)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{tz}}{timezone string}
+    }
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    invisible
   }
 }
 
